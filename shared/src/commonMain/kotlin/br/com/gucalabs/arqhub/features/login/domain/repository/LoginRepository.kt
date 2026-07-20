@@ -7,4 +7,9 @@ interface LoginRepository {
         email: String,
         password: String,
     ): Result<LoginResponse>
+
+    suspend fun loginWithGoogle(
+        idToken: String,
+        accessToken: String?,
+    ): Result<LoginResponse>
 }

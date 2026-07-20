@@ -11,13 +11,13 @@ import io.ktor.http.isSuccess
 class AccountSelectionService(
     private val httpClient: HttpClient,
 ) {
-    suspend fun getAccounts(): List<AccountResponse> {
-        val response = httpClient.get(ServiceRoutes.ACCOUNTS)
+//    suspend fun getAccounts(): List<AccountResponse> {
+//        val response = httpClient.get(ServiceRoutes.ACCOUNTS)
 
-        if (response.status.isSuccess()) {
-            return response.body()
-        } else {
-            throw ResponseException(response, "Failed to fetch accounts")
-        }
+//        if (response.status.isSuccess()) {
+//            return response.body()
+//        } else {
+//            throw ResponseException(response, "Failed to fetch accounts")
+//        }
     }
-}
+//}

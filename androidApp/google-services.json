@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "612339511399",
+    "project_id": "arq-hub1",
+    "storage_bucket": "arq-hub1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612339511399:android:d84d1d38070705bb8364c2",
+        "android_client_info": {
+          "package_name": "br.com.gucalabs.arqhub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612339511399-ftp742p8qrp8em2hmah0u61861lk428r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNUuRnK23bYPnGerpRoM-Q2tusPepRJn0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612339511399-ftp742p8qrp8em2hmah0u61861lk428r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -40,6 +40,12 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.ktor.client.okhttp)
             implementation(libs.kotlinx.coroutines.android)
+            implementation("com.google.firebase:firebase-auth-ktx:23.2.1")
+            implementation("com.google.firebase:firebase-common-ktx:21.0.0")
+            implementation(libs.playServicesAuth)
+            implementation(libs.googleid)
+            implementation(libs.androidxCredentials)
+            implementation(libs.androidxCredentialsPlayServicesAuth)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -62,6 +68,8 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.androidx.datastore.preferences.core)
             implementation(libs.androidx.datastore.core)
+
+            implementation(libs.firebase.auth)
 
             implementation(libs.ktor.client.core)
             implementation(libs.kotlinx.coroutines.core)

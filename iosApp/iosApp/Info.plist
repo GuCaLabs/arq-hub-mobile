@@ -4,12 +4,26 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
-<!--    TODO REMOVER FUTURAMENTE QUANDO FOR HTTPS -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.612339511399-ftp742p8qrp8em2hmah0u61861lk428r</string>
+				<string>com.googleusercontent.apps.612339511399-7ei5o1na618636fmiqk9iug4t15pgaoc</string>
+			</array>
+		</dict>
+	</array>
+	<key>GIDClientID</key>
+	<string>612339511399-7ei5o1na618636fmiqk9iug4t15pgaoc.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>612339511399-ftp742p8qrp8em2hmah0u61861lk428r.apps.googleusercontent.com</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
-    <!--    TODO REMOVER FUTURAMENTE QUANDO FOR HTTPS -->
 </dict>
 </plist>

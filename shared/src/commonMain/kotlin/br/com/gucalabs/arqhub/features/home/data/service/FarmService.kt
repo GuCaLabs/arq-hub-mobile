@@ -12,12 +12,6 @@ class FarmService(
     private val httpClient: HttpClient
 ) {
     suspend fun getFarms(): List<FarmResponse> {
-        val response = httpClient.get(ServiceRoutes.FARMS_ME)
-
-        if (response.status.isSuccess()) {
-            return response.body()
-        } else {
-            throw ResponseException(response, "Failed to fetch farms")
-        }
+        return listOf()
     }
 }

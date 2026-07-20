@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import br.com.gucalabs.arqhub.core.presentation.components.AppButton
+import br.com.gucalabs.arqhub.core.presentation.components.AppButtonStyle
 import br.com.gucalabs.arqhub.core.presentation.components.AppTextField
 import br.com.gucalabs.arqhub.core.presentation.state.RequestStatus
 import br.com.gucalabs.arqhub.core.presentation.state.TopBarStateManager
@@ -46,7 +49,6 @@ import br.com.gucalabs.arqhub.features.login.presentation.viewmodel.LoginState
 import br.com.gucalabs.arqhub.features.login.presentation.viewmodel.LoginViewModel
 import arqhub.shared.generated.resources.Res
 import arqhub.shared.generated.resources.compose_multiplatform
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.koinInject
@@ -203,6 +205,33 @@ fun LoginContent(
                             enabled = state.isFormValid,
                             isLoading = state.status == RequestStatus.LOADING,
                         )
+
+                        Spacer(modifier = Modifier.height(spacing.s4))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            HorizontalDivider(modifier = Modifier.weight(1f))
+                            Text(
+                                text = " ou ",
+                                style = AppTheme.typography.small,
+                                modifier = Modifier.padding(horizontal = spacing.s2)
+                            )
+                            HorizontalDivider(modifier = Modifier.weight(1f))
+                        }
+
+                        Spacer(modifier = Modifier.height(spacing.s4))
+
+                        AppButton(
+                            text = "Entrar com Google",
+                            onClick = {
+                                onIntent(LoginIntent.OnGoogleLoginClicked)
+                            },
+                            style = AppButtonStyle.Tonal,
+                            isLoading = state.status == RequestStatus.LOADING,
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     }
                 }
 
@@ -237,7 +266,7 @@ fun LoginScreenPreview(
         LoginContent(
             state = state,
             onIntent = {},
-            effects = MutableSharedFlow(),
+            effects = kotlinx.coroutines.flow.MutableSharedFlow(),
             onLoginSuccess = {},
             onNavigateToAccountSelection = {},
             onNavigateToOnboarding = {}

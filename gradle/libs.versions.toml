@@ -17,6 +17,9 @@ koin = "4.1.1"
 ktor = "3.5.0"
 kotlinx-coroutines = "1.10.2"
 androidx-datastore = "1.1.2"
+firebase-kotlin = "2.1.0"
+google-services = "4.4.2"
+firebase-bom = "33.9.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -58,6 +61,14 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
 androidx-datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "androidx-datastore" }
+firebase-auth = { module = "dev.gitlive:firebase-auth", version.ref = "firebase-kotlin" }
+firebase-common = { module = "com.google.firebase:firebase-common-ktx" }
+firebase-auth-android = { module = "com.google.firebase:firebase-auth-ktx" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
+playServicesAuth = { module = "com.google.android.gms:play-services-auth", version = "21.6.0" }
+googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version = "1.2.0" }
+androidxCredentials = { module = "androidx.credentials:credentials", version = "1.6.0" }
+androidxCredentialsPlayServicesAuth = { module = "androidx.credentials:credentials-play-services-auth", version = "1.6.0" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
@@ -66,6 +77,7 @@ composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMul
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinxSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+googleServices = { id = "com.google.gms.google-services", version.ref = "google-services" }
 
 [bundles]
 koin-compose = [

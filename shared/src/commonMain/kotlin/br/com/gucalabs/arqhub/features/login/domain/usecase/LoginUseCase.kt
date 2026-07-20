@@ -10,4 +10,9 @@ class LoginUseCase(
         email: String,
         password: String,
     ): Result<LoginResponse> = loginRepository.login(email, password)
+
+    suspend fun googleLogin(
+        idToken: String,
+        accessToken: String?
+    ): Result<LoginResponse> = loginRepository.loginWithGoogle(idToken, accessToken)
 }

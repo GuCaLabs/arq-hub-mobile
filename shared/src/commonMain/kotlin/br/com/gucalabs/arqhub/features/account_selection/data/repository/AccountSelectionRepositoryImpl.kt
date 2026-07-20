@@ -10,16 +10,16 @@ class AccountSelectionRepositoryImpl(
 ) : AccountSelectionRepository {
     override suspend fun getAccounts(): Result<List<Account>> =
         try {
-            val response = accountSelectionService.getAccounts()
-            val accounts = response.map {
-                Account(
-                    id = it.id,
-                    name = it.name,
-                    email = it.email,
-                    status = "Ativo" // Default as per UI // todo caioba voltar nisso depois
-                )
-            }
-            Result.success(accounts)
+//            val response = accountSelectionService.getAccounts()
+//            val accounts = response.map {
+//                Account(
+//                    id = it.id,
+//                    name = it.name,
+//                    email = it.email,
+//                    status = "Ativo" // Default as per UI // todo caioba voltar nisso depois
+//                )
+//            }
+            Result.success(listOf())
         } catch (e: Exception) {
             Result.failure(e.toAppFailure())
         }

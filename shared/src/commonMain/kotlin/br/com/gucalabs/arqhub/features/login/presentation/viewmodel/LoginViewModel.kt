@@ -3,6 +3,7 @@ package br.com.gucalabs.arqhub.features.login.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.gucalabs.arqhub.core.data.storage.SessionManager
+import br.com.gucalabs.arqhub.core.domain.auth.GoogleAuthManager
 import br.com.gucalabs.arqhub.core.domain.model.AppFailure
 import br.com.gucalabs.arqhub.core.domain.model.UserRole
 import br.com.gucalabs.arqhub.core.presentation.manager.SnackBarManager
@@ -36,6 +37,7 @@ sealed interface LoginIntent {
     data class OnEmailChanged(val email: String) : LoginIntent
     data class OnPasswordChanged(val password: String) : LoginIntent
     data object OnLoginClicked : LoginIntent
+    data object OnGoogleLoginClicked : LoginIntent
 }
 
 sealed interface LoginEffect {
@@ -47,7 +49,8 @@ sealed interface LoginEffect {
 class LoginViewModel(
     private val loginUseCase: LoginUseCase,
     private val snackBarManager: SnackBarManager,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val googleAuthManager: GoogleAuthManager
 ) : ViewModel() {
     private val _state = MutableStateFlow(LoginState())
     val state: StateFlow<LoginState> = _state.asStateFlow()
@@ -67,6 +70,38 @@ class LoginViewModel(
             LoginIntent.OnLoginClicked -> {
                 login()
             }
+
+            LoginIntent.OnGoogleLoginClicked -> {
+                startGoogleLogin()
+            }
+        }
+    }
+
+    private fun startGoogleLogin() {
+        viewModelScope.launch {
+            _state.update { it.copy(status = RequestStatus.LOADING, error = null) }
+            googleAuthManager.signIn()
+                .onSuccess { result ->
+                    if (result.idToken != null) {
+                        loginWithGoogle(result.idToken, result.accessToken)
+                    } else {
+                        handleLoginFailure(Exception("Falha ao obter ID Token do Google"))
+                    }
+                }
+                .onFailure { error ->
+                    handleLoginFailure(error)
+                }
+        }
+    }
+
+    private fun loginWithGoogle(idToken: String, accessToken: String?) {
+        viewModelScope.launch {
+            loginUseCase.googleLogin(idToken, accessToken)
+                .onSuccess { response ->
+                    handleLoginSuccess(response)
+                }.onFailure { error ->
+                    handleLoginFailure(error)
+                }
         }
     }
 
@@ -79,29 +114,39 @@ class LoginViewModel(
 
             loginUseCase(currentState.email, currentState.password)
                 .onSuccess { response ->
-                    _state.update { it.copy(status = RequestStatus.SUCCESS, loginResponse = response) }
-                    
-                    val onboardingCompleted = sessionManager.onboardingCompleted.firstOrNull() ?: false
-                    if (!onboardingCompleted) {
-                        _effects.emit(LoginEffect.NavigateToOnboarding)
-                        return@onSuccess
-                    }
-
-                    val role = UserRole.fromValue(JwtDecoder.decode(response.token)?.role)
-                    if (role == UserRole.SUPER_ADMIN) {
-                        _effects.emit(LoginEffect.NavigateToAccountSelection)
-                    } else {
-                        _effects.emit(LoginEffect.NavigateToHome)
-                    }
+                    handleLoginSuccess(response)
                 }.onFailure { error ->
-                    val errorMessage = if (error is AppFailure) {
-                        error.message ?: "Erro ao realizar login"
-                    } else {
-                        error.message ?: "Erro desconhecido"
-                    }
-                    _state.update { it.copy(status = RequestStatus.ERROR, error = errorMessage) }
-                    snackBarManager.showError(errorMessage)
+                    handleLoginFailure(error)
                 }
+        }
+    }
+
+    private suspend fun handleLoginSuccess(response: LoginResponse) {
+        _state.update { it.copy(status = RequestStatus.SUCCESS, loginResponse = response) }
+
+        val onboardingCompleted = sessionManager.onboardingCompleted.firstOrNull() ?: false
+        if (!onboardingCompleted) {
+            _effects.emit(LoginEffect.NavigateToOnboarding)
+            return
+        }
+
+        val role = UserRole.fromValue(JwtDecoder.decode(response.accessToken)?.role)
+        if (role == UserRole.SUPER_ADMIN) {
+            _effects.emit(LoginEffect.NavigateToAccountSelection)
+        } else {
+            _effects.emit(LoginEffect.NavigateToHome)
+        }
+    }
+
+    private fun handleLoginFailure(error: Throwable) {
+        val errorMessage = if (error is AppFailure) {
+            error.message ?: "Erro ao realizar login"
+        } else {
+            error.message ?: "Erro desconhecido"
+        }
+        _state.update { it.copy(status = RequestStatus.ERROR, error = errorMessage) }
+        viewModelScope.launch {
+            snackBarManager.showError(errorMessage)
         }
     }
 }
